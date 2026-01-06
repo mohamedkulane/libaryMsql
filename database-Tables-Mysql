@@ -1,0 +1,90 @@
+CREATE DATABASE library_management_system;
+USE library_management_system;
+CREATE TABLE librarians (
+    librarian_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100),
+    phone VARCHAR(20),
+    email VARCHAR(100)
+);
+
+INSERT INTO librarians (name, phone, email) VALUES
+('Khalid Ahmed', '0611111111', 'khalid@library.com'),
+('Ahmed Ali', '0612222222', 'ahmed@library.com'),
+('Asha Yusuf', '0613333333', 'asha@library.com'),
+('Fatima Noor', '0614444444', 'fatima@library.com'),
+('Abdi Hassan', '0615555555', 'abdi@library.com');
+
+CREATE TABLE members (
+    member_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100),
+    phone VARCHAR(20),
+    email VARCHAR(100),
+    address VARCHAR(150)
+);
+
+INSERT INTO members (name, phone, email, address) VALUES
+('Mohamed Hassan', '0621111111', 'mohamed@gmail.com', 'Mogadishu'),
+('Ahmed Khalid', '0622222222', 'ahmed@gmail.com', 'Hargeisa'),
+('Amina Yusuf', '0623333333', 'amina@gmail.com', 'Kismayo'),
+('Ali Noor', '0624444444', 'ali@gmail.com', 'Baidoa'),
+('Fatima Omar', '0625555555', 'fatima@gmail.com', 'Mogadishu'),
+('Hassan Abdi', '0626666666', 'hassan@gmail.com', 'Jowhar'),
+('Maryan Ali', '0627777777', 'maryan@gmail.com', 'Marka');
+
+CREATE TABLE books (
+    book_id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(150),
+    author VARCHAR(100),
+    category VARCHAR(50),
+    quantity INT
+);
+
+INSERT INTO books (title, author, category, quantity) VALUES
+('Mathematics 1', 'Khalid Ahmed', 'Math', 5),
+('Mathematics 2', 'Khalid Ahmed', 'Math', 7),
+('Advanced Math', 'Ali Noor', 'Math', 3),
+('Basic Algebra', 'Hassan Omar', 'Math', 6),
+('Physics Basics', 'Ahmed Ali', 'Science', 4),
+('Chemistry 101', 'Amina Yusuf', 'Science', 5),
+('Biology Today', 'Mohamed Ali', 'Science', 6),
+('Computer Basics', 'Abdi Farah', 'Technology', 8),
+('Introduction to SQL', 'John Smith', 'Technology', 5),
+('Web Development', 'Sarah Lee', 'Technology', 9),
+('English Grammar', 'James Brown', 'Language', 10),
+('Spoken English', 'Sarah Lee', 'Language', 7);
+
+CREATE TABLE borrow (
+    borrow_id INT PRIMARY KEY AUTO_INCREMENT,
+    book_id INT,
+    member_id INT,
+    librarian_id INT,
+    borrow_date DATE,
+    return_date DATE,
+    FOREIGN KEY (book_id) REFERENCES books(book_id),
+    FOREIGN KEY (member_id) REFERENCES members(member_id),
+    FOREIGN KEY (librarian_id) REFERENCES librarians(librarian_id)
+);
+
+
+
+INSERT INTO borrow (book_id, member_id, librarian_id, borrow_date, return_date) VALUES
+(1, 1, 1, '2026-01-01', '2026-01-10'),
+(2, 2, 2, '2026-01-02', '2026-01-12'),
+(3, 3, 3, '2026-01-03', '2026-01-13'),
+(4, 4, 4, '2026-01-04', '2026-01-14'),
+(5, 5, 5, '2026-01-05', '2026-01-15'),
+(6, 6, 1, '2026-01-06', '2026-01-16'),
+(7, 7, 2, '2026-01-07', '2026-01-17'),
+(8, 1, 3, '2026-01-08', '2026-01-18'),
+(9, 2, 4, '2026-01-09', '2026-01-19'),
+(10, 3, 5, '2026-01-10', '2026-01-20');
+
+
+SELECT category, COUNT(*) AS total_books
+FROM books
+GROUP BY category;
+
+SELECT m.name AS member, b.title, br.borrow_date, br.return_date
+FROM borrow br
+JOIN members m ON br.member_id = m.member_id
+JOIN books b ON br.book_id = b.book_id;
